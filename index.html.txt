@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Ameet’s Animal Clinic | Chhatrapati Sambhajinagar</title>
+  <style>
+    :root {
+      --bg-page: #f7f5f0;
+      --bg-surface: #ffffff;
+      --bg-soft: #eef3ef;
+      --bg-accent-soft: #eaf1f8;
+      --ink-primary: #1a201d;
+      --ink-secondary: #4a5550;
+      --accent-green: #2f5742;
+      --accent-green-hover: #234231;
+      --accent-blue: #235789;
+      --border-subtle: #dedad0;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-soft: 0 2px 10px rgba(26, 32, 29, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP HEADER */
+    .site-header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-btn {
+      background: transparent;
+      border: none;
+      padding: 4px 0;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink-primary);
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-green);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .collapse-all-btn {
+      background-color: var(--bg-soft);
+      color: var(--accent-green);
+      border: 1px solid #c9d8ce;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .collapse-all-btn:hover {
+      background-color: #dfeae3;
+    }
+
+    .menu-trigger-btn {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .menu-trigger-btn:hover,
+    .menu-trigger-btn[aria-expanded="true"] {
+      border-color: var(--accent-green);
+      background-color: var(--bg-soft);
+    }
+
+    /* CLICK-TRIGGERED MENU DRAWER */
+    .nav-drawer {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 8px 24px rgba(26, 32, 29, 0.08);
+    }
+
+    .nav-drawer[hidden] {
+      display: none;
+    }
+
+    .nav-drawer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-jump-btn {
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-jump-btn:hover {
+      background-color: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #ffffff;
+    }
+
+    /* MIDDLE CONTENT AREA (COLLAPSIBLE / ON-DEMAND BY DEFAULT) */
+    .main-content {
+      flex: 1;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 20px 48px;
+    }
+
+    .clinic-intro-strip {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .clinic-intro-strip h1 {
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .clinic-intro-strip p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    .status-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      background-color: var(--bg-accent-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .accordion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topic-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .topic-header-btn {
+      width: 100%;
+      background-color: var(--bg-surface);
+      border: none;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .topic-header-btn:hover {
+      background-color: #faf9f6;
+    }
+
+    .topic-header-btn[aria-expanded="true"] {
+      background-color: var(--bg-soft);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topic-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .topic-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-green);
+    }
+
+    .topic-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .topic-summary {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .topic-toggle-indicator {
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-green);
+      border: 1px solid #c9d8ce;
+      background-color: #ffffff;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .topic-body {
+      padding: 22px;
+      background-color: #ffffff;
+    }
+
+    .topic-body[hidden] {
+      display: none;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .detail-box {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .detail-box.tinted-green {
+      background-color: var(--bg-soft);
+      border-color: #d3e1d7;
+    }
+
+    .detail-box.tinted-blue {
+      background-color: var(--bg-accent-soft);
+      border-color: #cfe0f0;
+    }
+
+    .detail-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .detail-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .bullet-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+    }
+
+    .bullet-list li {
+      margin-bottom: 5px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--ink-primary);
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-family: inherit;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+    }
+
+    .primary-btn {
+      margin-top: 14px;
+      background-color: var(--accent-green);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover {
+      background-color: var(--accent-green-hover);
+    }
+
+    .confirmation-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-soft);
+      border: 1px solid #c9d8ce;
+      color: var(--accent-green);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background-color: #1c221f;
+      color: #d6dcd8;
+      padding: 24px 20px;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-link-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #b7c4bd;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-link-btn:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .topic-header-btn {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .topic-toggle-indicator {
+        align-self: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PERSISTENT TOP HEADER (CLICK-TRIGGERED MENU, NO SCROLL HIDING) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" id="brand-reset-btn" class="brand-btn">
+        <span class="brand-name">Dr. Ameet’s</span>
+        <span class="brand-sub">Animal Clinic</span>
+      </button>
+
+      <div class="header-controls">
+        <button type="button" id="collapse-all-btn" class="collapse-all-btn">
+          Collapse All
+        </button>
+        <button type="button" id="menu-trigger-btn" class="menu-trigger-btn" aria-expanded="false" aria-controls="nav-drawer">
+          <span aria-hidden="true">☰</span>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- APPEARS ONLY WHEN MENU BUTTON IS CLICKED -->
+    <nav id="nav-drawer" class="nav-drawer" aria-label="Clinic sections" hidden>
+      <div class="nav-drawer-inner">
+        <button type="button" class="nav-jump-btn" data-target="panel-health">Pet Health &amp; Safety</button>
+        <button type="button" class="nav-jump-btn" data-target="panel-services">Clinical Services</button>
+        <button type="button" class="nav-jump-btn" data-target="panel-team">Veterinary Team</button>
+        <button type="button" class="nav-jump-btn" data-target="panel-appointments">Book Appointment</button>
+        <button type="button" class="nav-jump-btn" data-target="panel-location">Location &amp; Hours</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MIDDLE SECTION: COLLAPSED BY DEFAULT, EXPANDS ONLY WHEN CLICKED -->
+  <main class="main-content">
+    <div class="clinic-intro-strip">
+      <div>
+        <h1>Dr. Ameet’s Animal Clinic</h1>
+        <p>Select any topic bar below—or use Menu at top right—to open only the section you want to read.</p>
+      </div>
+      <span id="open-count-badge" class="status-pill">0 of 5 sections open</span>
+    </div>
+
+    <div class="accordion-stack">
+
+      <!-- 1. PET HEALTH -->
+      <section class="topic-panel" id="panel-health">
+        <button type="button" class="topic-header-btn" aria-expanded="false" aria-controls="body-health">
+          <span class="topic-meta">
+            <span class="topic-tag">Health Guide</span>
+            <span class="topic-title">Pet Health &amp; Preventive Care</span>
+            <span class="topic-summary">Vaccination schedules, nutrition safety, and warning signs for dogs and cats.</span>
+          </span>
+          <span class="topic-toggle-indicator">Open</span>
+        </button>
+        <div id="body-health" class="topic-body" hidden>
+          <div class="detail-grid">
+            <div class="detail-box tinted-green">
+              <h3>Routine Wellness &amp; Vaccines</h3>
+              <ul class="bullet-list">
+                <li>Puppy and kitten immunization series with timely boosters.</li>
+                <li>Regular internal deworming and tick/flea prevention.</li>
+                <li>Annual physicals and senior blood/organ screening.</li>
+              </ul>
+            </div>
+            <div class="detail-box tinted-blue">
+              <h3>Everyday Food &amp; Home Safety</h3>
+              <ul class="bullet-list">
+                <li>Keep chocolate, grapes/raisins, onions, garlic, and xylitol out of reach.</li>
+                <li>Avoid toxic household plants such as lilies and sago palm.</li>
+                <li>Seek prompt care for repeated vomiting, lethargy, or labored breathing.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SERVICES -->
+      <section class="topic-panel" id="panel-services">
+        <button type="button" class="topic-header-btn" aria-expanded="false" aria-controls="body-services">
+          <span class="topic-meta">
+            <span class="topic-tag">Services</span>
+            <span class="topic-title">Veterinary &amp; Care Services</span>
+            <span class="topic-summary">Consultations, diagnostics, soft-tissue surgery, dental care, and medical grooming.</span>
+          </span>
+          <span class="topic-toggle-indicator">Open</span>
+        </button>
+        <div id="body-services" class="topic-body" hidden>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <h3>Consultations &amp; Diagnostics</h3>
+              <p>General medicine checkups, dermatology, bloodwork, microscopy, and imaging referrals.</p>
+            </div>
+            <div class="detail-box">
+              <h3>Surgery &amp; Dental Care</h3>
+              <p>Spay/neuter, minor soft-tissue procedures, wound care, and professional dental scaling.</p>
+            </div>
+            <div class="detail-box">
+              <h3>Medical Grooming &amp; Urgent Triage</h3>
+              <p>Skin-friendly bathing, coat trimming, ear cleaning, and daytime stabilization for urgent cases.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TEAM -->
+      <section class="topic-panel" id="panel-team">
+        <button type="button" class="topic-header-btn" aria-expanded="false" aria-controls="body-team">
+          <span class="topic-meta">
+            <span class="topic-tag">Care Team</span>
+            <span class="topic-title">Dr. Ameet Deshmukh &amp; Clinic Staff</span>
+            <span class="topic-summary">Calm, low-stress handling and clear guidance for pet parents.</span>
+          </span>
+          <span class="topic-toggle-indicator">Open</span>
+        </button>
+        <div id="body-team" class="topic-body" hidden>
+          <div class="detail-grid">
+            <div class="detail-box tinted-green">
+              <h3>Dr. Ameet Deshmukh, BVSc &amp; AH</h3>
+              <p>Lead veterinarian focused on preventive medicine, internal care, and gentle client communication.</p>
+            </div>
+            <div class="detail-box">
+              <h3>Dr. Sneha Kulkarni &amp; Nursing Team</h3>
+              <p>Support for diagnostics, surgical prep, recovery monitoring, and fear-free pet handling.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. APPOINTMENTS -->
+      <section class="topic-panel" id="panel-appointments">
+        <button type="button" class="topic-header-btn" aria-expanded="false" aria-controls="body-appointments">
+          <span class="topic-meta">
+            <span class="topic-tag">Appointments</span>
+            <span class="topic-title">Request a Visit Slot</span>
+            <span class="topic-summary">Submit your pet’s name, reason for visit, and preferred time window.</span>
+          </span>
+          <span class="topic-toggle-indicator">Open</span>
+        </button>
+        <div id="body-appointments" class="topic-body" hidden>
+          <form id="appointment-form">
+            <div class="form-row">
+              <div class="field-group">
+                <label for="pet-name">Pet Name</label>
+                <input id="pet-name" name="petName" type="text" placeholder="e.g., Bruno" required />
+              </div>
+              <div class="field-group">
+                <label for="owner-phone">Phone Number</label>
+                <input id="owner-phone" name="ownerPhone" type="tel" placeholder="+91 98XXX XXXXX" required />
+              </div>
+              <div class="field-group">
+                <label for="visit-type">Visit Type</label>
+                <select id="visit-type" name="visitType">
+                  <option value="Wellness &amp; Vaccination">Wellness &amp; Vaccination</option>
+                  <option value="Health Concern / Checkup">Health Concern / Checkup</option>
+                  <option value="Dental or Surgery Consult">Dental or Surgery Consult</option>
+                  <option value="Medical Grooming">Medical Grooming</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="primary-btn">Save Visit Request</button>
+            <div id="appointment-confirmation" class="confirmation-note" hidden></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 5. LOCATION & HOURS -->
+      <section class="topic-panel" id="panel-location">
+        <button type="button" class="topic-header-btn" aria-expanded="false" aria-controls="body-location">
+          <span class="topic-meta">
+            <span class="topic-tag">Location &amp; Contact</span>
+            <span class="topic-title">Clinic Address, Hours &amp; Phone</span>
+            <span class="topic-summary">Samarth Nagar, Near Nirala Bazar, Chhatrapati Sambhajinagar 431001.</span>
+          </span>
+          <span class="topic-toggle-indicator">Open</span>
+        </button>
+        <div id="body-location" class="topic-body" hidden>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <h3>Address</h3>
+              <p>Plot 14, Samarth Nagar, Near Nirala Bazar, Chhatrapati Sambhajinagar, Maharashtra 431001</p>
+            </div>
+            <div class="detail-box">
+              <h3>Clinic Hours</h3>
+              <p>Mon–Sat: 9:30 AM – 1:30 PM &amp; 5:00 PM – 8:30 PM<br />Sunday: 10:00 AM – 1:00 PM</p>
+            </div>
+            <div class="detail-box tinted-blue">
+              <h3>Direct Lines</h3>
+              <p>Front Desk: +91 240 234 5678<br />Urgent Care Line: +91 98230 11223</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 Dr. Ameet’s Animal Clinic · Chhatrapati Sambhajinagar</div>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-target="panel-health">Pet Health</button>
+        <button type="button" class="footer-link-btn" data-target="panel-services">Services</button>
+        <button type="button" class="footer-link-btn" data-target="panel-team">Team</button>
+        <button type="button" class="footer-link-btn" data-target="panel-appointments">Appointments</button>
+        <button type="button" class="footer-link-btn" data-target="panel-location">Location</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuTriggerBtn = document.getElementById('menu-trigger-btn');
+    const navDrawer = document.getElementById('nav-drawer');
+    const collapseAllBtn = document.getElementById('collapse-all-btn');
+    const brandResetBtn = document.getElementById('brand-reset-btn');
+    const openCountBadge = document.getElementById('open-count-badge');
+    const panels = Array.from(document.querySelectorAll('.topic-panel'));
+
+    function setDrawerOpen(isOpen) {
+      navDrawer.hidden = !isOpen;
+      menuTriggerBtn.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function setPanelOpen(panel, shouldOpen) {
+      const btn = panel.querySelector('.topic-header-btn');
+      const body = panel.querySelector('.topic-body');
+      const indicator = panel.querySelector('.topic-toggle-indicator');
+
+      btn.setAttribute('aria-expanded', String(shouldOpen));
+      body.hidden = !shouldOpen;
+      indicator.textContent = shouldOpen ? 'Close' : 'Open';
+      updateOpenCount();
+    }
+
+    function updateOpenCount() {
+      const openCount = panels.filter(p => p.querySelector('.topic-header-btn').getAttribute('aria-expanded') === 'true').length;
+      openCountBadge.textContent = `${openCount} of ${panels.length} sections open`;
+    }
+
+    menuTriggerBtn.addEventListener('click', () => {
+      const isCurrentlyOpen = menuTriggerBtn.getAttribute('aria-expanded') === 'true';
+      setDrawerOpen(!isCurrentlyOpen);
+    });
+
+    panels.forEach(panel => {
+      const btn = panel.querySelector('.topic-header-btn');
+      btn.addEventListener('click', () => {
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        setPanelOpen(panel, !isExpanded);
+      });
+    });
+
+    document.querySelectorAll('[data-target]').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const targetId = trigger.getAttribute('data-target');
+        const targetPanel = document.getElementById(targetId);
+        if (targetPanel) {
+          setPanelOpen(targetPanel, true);
+          setDrawerOpen(false);
+          targetPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    collapseAllBtn.addEventListener('click', () => {
+      panels.forEach(panel => setPanelOpen(panel, false));
+      setDrawerOpen(false);
+    });
+
+    brandResetBtn.addEventListener('click', () => {
+      panels.forEach(panel => setPanelOpen(panel, false));
+      setDrawerOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const appointmentForm = document.getElementById('appointment-form');
+    const appointmentConfirmation = document.getElementById('appointment-confirmation');
+
+    appointmentForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const petName = document.getElementById('pet-name').value.trim();
+      const visitType = document.getElementById('visit-type').value;
+      if (!petName) return;
+      appointmentConfirmation.textContent = `Request noted for ${petName} (${visitType}). Call +91 240 234 5678 to confirm your exact slot.`;
+      appointmentConfirmation.hidden = false;
+      appointmentForm.reset();
+    });
+
+    updateOpenCount();
+  </script>
+</body>
+</html>
